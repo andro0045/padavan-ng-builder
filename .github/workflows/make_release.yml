@@ -90,6 +90,9 @@ jobs:
             (
                 TEMP_LOG=$(mktemp)
                 ./clear_tree.sh >/dev/null 2>&1
+
+                ls -la libc/uClibc-ng-1.0.60/libc ||:
+
                 ./build_firmware.sh > "$TEMP_LOG" 2>&1
 
                 echo "Showing last 589 lines:"
