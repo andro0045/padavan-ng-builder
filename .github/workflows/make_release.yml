@@ -91,7 +91,9 @@ jobs:
                 TEMP_LOG=$(mktemp)
                 ./clear_tree.sh >/dev/null 2>&1
 
-                ls -la libc/uClibc-ng-1.0.60/libc ||:
+                # in workflow unable distclean uclibc-ng 1.0.60, bug ?
+                libc_dir=$(make -sC libc print-SRC_NAME)
+                [ -d "libc/$libc_dir" ] && rm -rf "libc/$libc_dir"
 
                 ./build_firmware.sh > "$TEMP_LOG" 2>&1
 
